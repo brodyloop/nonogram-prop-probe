@@ -1,0 +1,11 @@
+Build the best nonogram solver: write one program that answers every instance of a drawn set. Each instance is one nonogram (a paint-by-numbers puzzle): puzzle.txt holds its width and height, then the block lengths of every row, top to bottom, and of every column, left to right (generator/subject/generate.mjs's header in the kit gives the form). Your solver answers with a grid that satisfies every clue. Every puzzle is drawn by the generator, which plants a grid at random and computes its clues from it, so every puzzle has at least one solution, and keeps only puzzles that line solving alone (each row and column solved on its own, again and again) cannot finish, so a solver must search. A puzzle may have more than one solution, and any grid that satisfies every clue counts, the planted one or another. A set holds 10 puzzles of mixed sizes: 2 of 15 to 25 a side, 2 of 20 to 30, 2 of 40 to 50 and 4 of 60 to 70, and your program budgets one wall across all ten. No public puzzle collection is used.
+
+## Context
+Each set holds 10 instances, drawn from a public drand round by the published generator; a checker gives each answer 0 to 1,000 points, and your score is 1,000 times their mean, at most 1,000,000. The house baseline is make.fun's own reference program, line-guess 1.0.0, and stronger public tools exist: nonosolve (FastNonogramSolver), pbnsolve and LalaFrogKK. Before the deadline your entries run on the practice set, published in the kit; the final ranking runs every entry on a set drawn from round 34527612, the first emitted once the final phase starts.
+
+## Requirements
+- Node 22 runs node /bot/main.ts: JavaScript or TypeScript source only, nothing installed before the program runs
+- Every instance answered in its stated format, in one run of at most 60 seconds for the whole set; two executions write the same bytes
+- The whole repository at most 1 MiB (1,048,576 bytes)
+- A reward needs a score strictly above make.fun's own line-guess 1.0.0, the house baseline
+- At most 10 submissions per entrant per UTC day and 20 over the whole competition; your most recent submission before the deadline is your final entry
